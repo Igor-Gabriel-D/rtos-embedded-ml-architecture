@@ -1,0 +1,25 @@
+# ==============================
+# Build artifacts
+# ==============================
+firmware/build/
+
+# ==============================
+# VS Code 
+# ==============================
+firmware/.vscode/
+
+# ==============================
+# Secrets 
+# ==============================
+firmware/include/wifi_secrets.h
+firmware/include/mqtt_secrets.h
+
+# ==============================
+# Pico build outputs
+# ==============================
+*.elf
+*.uf2
+*.map
+*.bin
+
+
