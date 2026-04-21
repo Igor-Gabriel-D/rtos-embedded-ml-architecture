@@ -5,7 +5,7 @@
 #include "types.h"
 
 int data_sink_init(void);
-int data_sink_load(imu_sample_t *sample);
+int data_sink_load(ch1_sample_t *sample);
 void data_sink_deinit(void);
 
 

@@ -14,9 +14,9 @@
 void ipc_init(void);
 
 /* envia uma amostra (Core 0 → Core 1 ou pipeline) */
-BaseType_t ipc_send_sample(const imu_sample_t *sample);
+BaseType_t ipc_send_sample(const ch2_sample_t *sample);
 
 /* recebe uma amostra */
-BaseType_t ipc_receive_sample(imu_sample_t *sample, TickType_t timeout);
+BaseType_t ipc_receive_sample(ch2_sample_t *sample, TickType_t timeout);
 
 #endif

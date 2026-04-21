@@ -8,18 +8,18 @@ void ipc_init(void)
 {
     sample_queue = xQueueCreate(
         IPC_SAMPLE_QUEUE_LEN,
-        sizeof(imu_sample_t)
+        sizeof(ch2_sample_t)
     );
 
     configASSERT(sample_queue != NULL);
 }
 
-BaseType_t ipc_send_sample(const imu_sample_t *sample)
+BaseType_t ipc_send_sample(const ch2_sample_t *sample)
 {
     return xQueueSend(sample_queue, sample, 0);
 }
 
-BaseType_t ipc_receive_sample(imu_sample_t *sample, TickType_t timeout)
+BaseType_t ipc_receive_sample(ch2_sample_t *sample, TickType_t timeout)
 {
     return xQueueReceive(sample_queue, sample, timeout);
 }

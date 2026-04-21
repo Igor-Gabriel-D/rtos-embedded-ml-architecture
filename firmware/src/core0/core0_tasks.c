@@ -4,7 +4,11 @@
 #include "task.h"
 
 #include "pipeline/acquisition.h"
+#include "pipeline/inference.h"
 #include "pipeline/transmission.h"
+#include "pipeline/pipeline_task.h"
+
+
 #include "services/wifi_service.h"
 
 #include "data/types.h"
@@ -18,27 +22,17 @@
 
 void core0_tasks_start(void) {
 
-    QueueHandle_t pipeline_queue;
 
-    pipeline_queue = xQueueCreate(4, sizeof(imu_sample_t));
 
     xTaskCreate(
-        acquisition_task,
-        "acquisition",
+        pipeline_task,
+        "pipeline",
         STACK_ACQUISITION,
-        pipeline_queue,
+        NULL,
         PRIO_ACQUISITION,
         NULL
     );
 
-    xTaskCreate(
-        transmission_task,
-        "transmission",
-        1024,      // stack size
-        pipeline_queue,
-        2,         // prioridade média
-        NULL
-    );
 
     
     xTaskCreate(

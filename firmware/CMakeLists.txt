@@ -46,13 +46,19 @@ add_executable(firmware
         src/drivers/wifi.c
         src/services/wifi_service.c
         src/sources/mpu6050_source.c
+        #src/sources/sin_source.c
         #src/sinks/serial_sink.c
-        src/sinks/mqtt_sink.c
+        #src/sinks/mqtt_sink.c
         #src/sinks/colect_sink.c
-        src/pipeline/acquisition.c
-        src/pipeline/transmission.c
+        src/sinks/serial_sink.c
+        ##src/pipeline/acquisition.c
+        src/pipeline/inference.c
+        ##src/pipeline/transmission.c
+        src/pipeline/pipeline_task.c
         src/core0/core0_tasks.c
         src/ipc/ipc.c
+
+        src/ml/model_runtime.c
         )
 
 pico_set_program_name(firmware "firmware")
@@ -72,6 +78,9 @@ target_link_libraries(firmware
         pico_multicore
         FreeRTOS-Kernel
         FreeRTOS-Kernel-Heap4
+        pico_double  # For optimized double-precision sqrt
+        pico_float   # For optimized single-precision sqrtf
+        m
         )
 
 # Add the standard include files to the build

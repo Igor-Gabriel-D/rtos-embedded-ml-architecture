@@ -5,7 +5,9 @@
 #include "types.h"
 
 int data_source_init(void);
-int data_source_read(imu_sample_t *sample);
+int data_source_read(ch1_sample_t *sample);
 void data_source_deinit(void);
+
+
 
 #endif

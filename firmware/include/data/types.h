@@ -3,10 +3,17 @@
 
 /* ===== Tipos ===== */
 
+// MPU6050 IMU sample
 typedef struct {
     float ax;
     float ay;
     float az;
-} imu_sample_t;
+    int pred;
+} ch1_sample_t;
+
+// Sine wave sample
+typedef struct {
+    float x;
+} ch2_sample_t;
 
 #endif

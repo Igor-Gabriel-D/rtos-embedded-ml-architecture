@@ -38,7 +38,7 @@ static void mqtt_pub_cb(void *arg, err_t err) {
     publish_busy = false;
 
     if (err == ERR_OK) {
-        send_index++;   // avança SOMENTE quando publicou com sucesso
+        send_index++;   
     }
 }
 
@@ -56,27 +56,7 @@ static void mqtt_conn_cb(mqtt_client_t *c, void *arg,
 /* ---------- Sink API ---------- */
 
 int data_sink_init(void) {
-    /*
-    if (cyw43_arch_init()) return -1;
 
-    cyw43_arch_enable_sta_mode();
-    if (cyw43_arch_wifi_connect_timeout_ms(
-            WIFI_SSID,
-            WIFI_PASSWORD,
-            CYW43_AUTH_WPA2_AES_PSK,
-            10000)) {
-        return -1;
-    }
-
-    xTaskCreate(
-        net_poll_task,
-        "net_poll",
-        512,
-        NULL,
-        tskIDLE_PRIORITY + 2,
-        NULL
-    );
-    */
     while (!wifi_status){
         vTaskDelay(pdMS_TO_TICKS(100));
     }
@@ -109,7 +89,7 @@ int data_sink_init(void) {
 
 
 
-int data_sink_load(imu_sample_t *sample) {
+int data_sink_load(ch1_sample_t *sample) {
     if (!sample) return -1;
 
     /* =========================

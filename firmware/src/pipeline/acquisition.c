@@ -16,16 +16,17 @@
 
 void acquisition_task(void *param) {
     QueueHandle_t out_queue = (QueueHandle_t)param;
-    imu_sample_t sample;
+    ch1_sample_t mpu_sample;
+    ch2_sample_t sin_sample;
 
     data_source_init();
 
     while (1) {
 
-        data_source_read(&sample);
+        data_source_read(&sin_sample);
 
 
-        xQueueSend(out_queue, &sample, portMAX_DELAY);
+        xQueueSend(out_queue, &sin_sample, portMAX_DELAY);
 
         vTaskDelay(pdMS_TO_TICKS(ACQ_PERIOD_MS));
     }
